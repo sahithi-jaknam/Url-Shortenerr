@@ -10,14 +10,17 @@ import com.linkvault.dto.SignupRequest;
 import com.linkvault.dto.SignupResponse;
 import com.linkvault.entity.User;
 import com.linkvault.repository.UserRepository;
+import com.linkvault.security.JwtService;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
+    private final JwtService jwtService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, JwtService jwtService) {
         this.userRepository = userRepository;
+        this.jwtService = jwtService;
     }
 
     public SignupResponse signup(SignupRequest request) {
@@ -42,6 +45,7 @@ public class UserService {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid username or password");
         }
 
-        return new LoginResponse(user.getId(), user.getUsername(), "Login successful");
+        return new LoginResponse(user.getId(), user.getUsername(), "Login successful",
+                jwtService.generateToken(user));
     }
 }

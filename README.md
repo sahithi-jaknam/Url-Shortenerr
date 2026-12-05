@@ -23,9 +23,17 @@ If you ran an older version of this project before, reset the old table once:
 `docker compose down -v` then `docker compose up -d`.
 
 ## Try it (Postman)
+- Sign up: `POST http://localhost:8080/api/auth/signup` with your username and password.
+- Log in: `POST http://localhost:8080/api/auth/login`; the response includes a `token`.
+- Send `Authorization: Bearer <token>` with requests to `/api/**` other than `/api/auth/**`.
+  Missing, expired, or invalid tokens receive `401 Unauthorized`.
 - Create: `POST http://localhost:8080/api/v1/urls`  body `{ "originalUrl": "https://www.google.com" }`  -> 201
 - Open: `GET http://localhost:8080/shorturl/B` -> 302 redirect to the original URL
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
+
+The short URL redirect and Swagger UI/OpenAPI endpoints are public. The configured
+`jwt.secret` fallback is for local development only; set `JWT_SECRET` to a private
+Base64-encoded key of at least 32 bytes outside development.
 
 ## Layers
 Controller (HTTP) -> Service (rules) -> Repository (database) -> PostgreSQL.
