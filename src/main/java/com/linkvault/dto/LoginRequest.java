@@ -1,12 +1,15 @@
 package com.linkvault.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
 public class LoginRequest {
 
+    @Schema(description = "Registered username", example = "vishnu")
     @NotBlank(message = "Username is required")
     private String username;
 
+    @Schema(description = "Account password", example = "Test@1234")
     @NotBlank(message = "Password is required")
     private String password;
 
